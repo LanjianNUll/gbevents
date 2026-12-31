@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>90 英里 · 美国与古巴军事百年档案</title>
+<meta name="description" content="全屏立体翻页叙事 H5:从 1898 缅因号到 1962 导弹危机,逐字阅读的档案放映册。">
+<link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+<noscript><p style="padding:24px;color:#EDE8DA">本页需要启用 JavaScript 才能呈现放映。</p></noscript>
+
+<div class="frame" id="frame">
+
+  <!-- 顶部档案条 -->
+  <div class="topbar" id="topbar">
+    <div class="tbar-in">
+      <span class="filetag">U.S.–CUBA · ARCHIVE</span>
+      <span style="flex:1"></span>
+      <button class="musicbtn on" id="musicBtn" type="button" aria-label="配乐开关" title="配乐开关">♪</button>
+      <span class="year" id="yearNow">1898</span>
+    </div>
+    <div class="progress"><i id="progressBar"></i></div>
+  </div>
+
+  <!-- 全屏放映册 -->
+  <main class="deck" id="deck" aria-live="polite">
+
+    <!-- S0 封面 -->
+    <section class="slide cover active" data-year="1898" data-title="封面">
+      <div class="cover-in">
+        <p class="tape">UNITED STATES — CUBA · 1898 → TODAY · DECLASSIFIED</p>
+        <h1 class="cover-title"><span class="num">90</span><span class="unit">英里</span></h1>
+        <p class="cover-sub">一道海峡 · 两个世纪<br>一部军事干预编年史</p>
+        <div class="stamp" aria-hidden="true">已解密<br><small>DECLASSIFIED</small></div>
+        <p class="cover-cue" id="coverCue">点击下方 ▶ 开启放映 · 或上滑翻页</p>
+      </div>
+    </section>
+
+    <!-- S1 海峡 -->
+    <section class="slide" data-year="1898" data-title="海峡">
+      <p class="kicker">FILE 00 · PROLOGUE</p>
+      <h2>先记住这条海峡</h2>
+      <p class="body readme">佛罗里达与古巴之间,最窄处约一百四十五公里。天气好时,基韦斯特能看到海平线——而看不到的对岸,藏着一百二十余年的恩怨。</p>
+      <div class="mapbox" id="mapIntro" data-map="intro"></div>
+      <p class="mapcap">古巴岛(示意)与美国佛罗里达 · 红线为 90 英里海峡</p>
+    </section>
+
+    <!-- S2 缅因号 -->
+    <section class="slide" data-year="1898" data-title="缅因号">
+      <p class="kicker">FILE 01 · 1898</p>
+      <h2>一声爆炸,一场战争</h2>
+      <p class="body readme">一八九八年二月,「缅因号」在哈瓦那港爆炸沉没,二百六十六名水兵丧生。报业点火,四个月后,美国对西班牙宣战。</p>
+      <div class="doc doc-sm" role="figure" aria-label="1898年报纸风格卡片">
+        <div class="doc-head">NEW YORK JOURNAL · 1898</div>
+        <div class="doc-headline">REMEMBER THE MAINE!</div>
+        <p class="doc-body">悬赏 50,000 美元缉拿元凶——西班牙在名单之上。</p>
+        <div class="doc-stamp" aria-hidden="true">原因存疑<br><small>UNRESOLVED</small></div>
+      </div>
+      <div class="statstrip">
+        <div class="stat"><b class="num" data-count="266">0</b><span>遇难水兵</span></div>
+        <div class="stat"><b class="num" data-count="4" data-suffix="个月">0</b><span>从爆炸到宣战</span></div>
+      </div>
+    </section>
+
+    <!-- S3 插旗年代 -->
+    <section class="slide" data-year="1901" data-title="插旗的年代">
+      <p class="kicker">FILE 02 · 1901–1922</p>
+      <h2>插旗的年代</h2>
+      <p class="body readme">「普拉特修正案」写进古巴宪法:美国有权为「维护秩序」直接出兵。二十四年里,三度占领,合计约十一年。</p>
+      <div class="card card-sm">
+        <h3 class="card-t">三次军事占领 <small>1898–1922</small></h3>
+        <div id="bands"></div>
+      </div>
+      <div class="mapbox mapbox-sm" id="mapGitmo" data-map="gitmo"></div>
+    </section>
+
+    <!-- S4 革命 -->
+    <section class="slide" data-year="1959" data-title="革命">
+      <p class="kicker">FILE 03 · 1959</p>
+      <h2>革命,与急转直下</h2>
+      <p class="body readme">一九五九年,卡斯特罗进入哈瓦那。土地改革征收美资糖田、炼油厂国有化、中情局秘密训练流亡武装——两年之内,两国断交。</p>
+      <div class="tl" id="tlRev"></div>
+    </section>
+
+    <!-- S5 猪湾 -->
+    <section class="slide" data-year="1961" data-title="猪湾">
+      <p class="kicker">FILE 04 · 1961.04.17</p>
+      <h2>猪湾:三天溃败</h2>
+      <p class="body readme">一千四百名「2506 旅」流亡武装凌晨登陆,对面是约两万古巴军警与民兵。承诺的起义没有发生。七十二小时,全军覆没。</p>
+      <div class="statgrid" id="pigStats"></div>
+      <div class="card card-sm">
+        <h3 class="card-t">登陆日兵力对比</h3>
+        <div class="chartbox"><canvas id="chartPig" aria-label="猪湾兵力对比柱状图"></canvas></div>
+        <p class="chart-note" id="pigNote"></p>
+      </div>
+    </section>
+
+    <!-- S6 猫鼬 -->
+    <section class="slide" data-year="1961" data-title="猫鼬与北木">
+      <p class="kicker">FILE 05 · 1961–1962</p>
+      <h2>更隐秘的行动</h2>
+      <p class="body readme">秘密行动没有停止。「北木」提案甚至建议伪造袭击、制造开战借口。高层拒绝,提案从未实施——直到 1997 年解密。</p>
+      <div class="doc doc-sm" role="figure" aria-label="北木行动提案档案卡">
+        <div class="doc-head">JOINT CHIEFS OF STAFF · 1962.03</div>
+        <div class="doc-headline doc-headline-sm">OPERATION NORTHWOODS</div>
+        <p class="doc-body">在美机制造假象、炸毁无人飞行器、「制造古巴攻击民航的借口」。</p>
+        <div class="doc-stamp doc-stamp-no" aria-hidden="true">未获批准<br><small>NOT APPROVED</small></div>
+        <div class="doc-foot">1997 年随解密档案公开 · 从未实施</div>
+      </div>
+    </section>
+
+    <!-- S7 十三天 -->
+    <section class="slide" data-year="1962" data-title="十三天">
+      <p class="kicker">FILE 06 · 1962.10.16–28</p>
+      <h2>十三天:核悬崖边</h2>
+      <p class="body readme">苏联导弹就部署在距佛罗里达一百四十五公里处。海上隔离、货船停航、U-2 被击落。十三天,零枚导弹发射。</p>
+      <div class="mapbox mapbox-sm" id="mapCrisis" data-map="crisis"></div>
+      <div class="tl tl-sm" id="tlCrisis"></div>
+    </section>
+
+    <!-- S8 3D 战区沙盘 -->
+    <section class="slide" data-year="1962" data-title="3D 沙盘">
+      <p class="kicker">FILE 06 · 3D SANDBOX</p>
+      <h2>1962 · 加勒比沙盘</h2>
+      <p class="body readme">把镜头拉到海上:红色立柱是要点位置,黄色圆环是导弹射程覆盖,弧线是海上隔离线。拖拽旋转,滚轮缩放。</p>
+      <div class="scene3d" id="scene3d"><p class="scene3d-fallback">3D 场景加载中…</p></div>
+    </section>
+
+    <!-- S9 决策时刻 -->
+    <section class="slide" data-year="1962" data-title="决策时刻">
+      <p class="kicker">FILE 06 · 决策</p>
+      <h2>你是 1962 年的白宫</h2>
+      <p class="body readme">空袭无法保证清除全部导弹,残余火力足以打击美国东南部。历史选择了留有余地的海上「隔离」。</p>
+      <div class="card card-sm card-interactive" id="decisionCard">
+        <h3 class="card-t">决策时刻 · 摆在桌上的三个选项</h3>
+        <div class="dec-list" id="decList"></div>
+        <div class="dec-result" id="decResult" hidden></div>
+      </div>
+      <div class="card card-sm">
+        <h3 class="card-t">压住按钮的东西</h3>
+        <div class="chartbox"><canvas id="chartNuke" aria-label="1962年美苏战略核弹头对比图"></canvas></div>
+        <p class="chart-note" id="nukeNote"></p>
+      </div>
+    </section>
+
+    <!-- S10 余波 -->
+    <section class="slide" data-year="今天" data-title="余波">
+      <p class="kicker">FILE 07 · 1962 → TODAY</p>
+      <h2>余波,没有结算</h2>
+      <p class="body readme">全面禁运超过六十年,关塔那摩还在。海峡还是那九十英里——变的是武器,不变的是距离,和距离两端的判断。</p>
+      <div class="statgrid statgrid-end" id="endStats"></div>
+      <blockquote class="quote">「海峡还是那 90 英里。<br>变的是武器,不变的是距离。」</blockquote>
+      <p class="footnote">来源:美国国务院历史学家办公室公开文献 · 美国国家安全档案馆解密档案 · 部分数字为通行口径,存在不同说法。本页为历史科普叙事。</p>
+    </section>
+
+  </main>
+
+  <!-- 底部控制条 -->
+  <div class="ctrlbar" id="ctrlbar">
+    <button class="ctl" id="prevBtn" type="button" aria-label="上一章">◀</button>
+    <button class="ctl ctl-play" id="playBtn" type="button" aria-label="播放">▶</button>
+    <button class="ctl" id="nextBtn" type="button" aria-label="下一章">▶▶</button>
+    <div class="dots" id="dots" role="tablist" aria-label="章节导航"></div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="js/data.js?v=3"></script>
+<script src="js/audio.js?v=3"></script>
+<script src="js/visuals.js?v=3"></script>
+<script src="js/charts.js?v=3"></script>
+<script src="js/main.js?v=3"></script>
+<script src="js/movie.js?v=3"></script>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+try {
+  const THREE = await import('three');
+  const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+
+  const box = document.getElementById('scene3d');
+  if (!box) throw new Error('no scene3d in v2');
+  box.innerHTML = '';
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(box.clientWidth, box.clientHeight, false);
+  box.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x0a1622, 60, 120);
+  const camera = new THREE.PerspectiveCamera(40, box.clientWidth / box.clientHeight, 0.1, 300);
+  camera.position.set(21, 16, 27);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.target.set(0, 0, -2);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.minDistance = 10;
+  controls.maxDistance = 72;
+  controls.maxPolarAngle = Math.PI * 0.47;
+  controls.update();
+  scene.add(new THREE.HemisphereLight(0x93a7bd, 0x0a0f16, 1.05));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.25);
+  sun.position.set(14, 24, 10);
+  scene.add(sun);
+  const world = new THREE.Group();
+  scene.add(world);
+  const sea = new THREE.Mesh(
+    new THREE.PlaneGeometry(104, 66),
+    new THREE.MeshStandardMaterial({ color: 0x0d2136, roughness: 0.92, metalness: 0.08 })
+  );
+  sea.rotation.x = -Math.PI / 2;
+  sea.position.y = -0.4;
+  world.add(sea);
+  const grid = new THREE.GridHelper(104, 52, 0x1e3d57, 0x152c40);
+  grid.position.y = -0.38;
+  world.add(grid);
+  function land(points, color, height) {
+    const shape = new THREE.Shape();
+    points.forEach((p, i) => (i ? shape.lineTo(p[0], p[1]) : shape.moveTo(p[0], p[1])));
+    shape.closePath();
+    const mesh = new THREE.Mesh(
+      new THREE.ExtrudeGeometry(shape, { depth: height, bevelEnabled: false }),
+      new THREE.MeshStandardMaterial({ color, roughness: 0.86, flatShading: true })
+    );
+    mesh.rotation.x = -Math.PI / 2;
+    mesh.position.y = -0.4;
+    return mesh;
+  }
+  world.add(land([
+    [-22, -1], [-16, 3], [-8, 5], [0, 5], [8, 4], [16, 6], [22, 7], [26, 5],
+    [24, 1], [16, -1], [8, -3], [0, -3], [-8, -1], [-16, -3],
+  ], 0x39414d, 1.0));
+  world.add(land([[-8, 10], [-2, 14], [4, 16], [8, 13], [4, 11], [-2, 9]], 0x323a45, 1.5));
+  function label(text, x, y, z) {
+    const cv = document.createElement('canvas');
+    cv.width = 256; cv.height = 64;
+    const g = cv.getContext('2d');
+    g.font = '600 26px "PingFang SC", "Microsoft YaHei", sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = 'rgba(237,232,218,0.92)';
+    g.fillText(text, 128, 34);
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: new THREE.CanvasTexture(cv), transparent: true, depthWrite: false,
+    }));
+    sp.scale.set(5.2, 1.3, 1);
+    sp.position.set(x, y, z);
+    world.add(sp);
+  }
+  function marker(x, z, h) {
+    const mat = new THREE.MeshStandardMaterial({ color: 0xe05a52, emissive: 0xe05a52, emissiveIntensity: 0.55, roughness: 0.4 });
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, h, 10), mat);
+    pole.position.set(x, 0.6 + h / 2, z);
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.34, 14, 12), mat);
+    bulb.position.set(x, 0.6 + h + 0.25, z);
+    world.add(pole, bulb);
+  }
+  marker(-17, -2, 2.2);
+  marker(-12, 0.5, 3.0);
+  marker(20, 2, 2.2);
+  marker(-6, -10.5, 2.2);
+  label('哈瓦那', -17, 4.2, -2);
+  label('导弹阵地', -12, 5.2, 0.5);
+  label('关塔那摩', 20, 4.2, 2);
+  label('基韦斯特', -6, 4.2, -10.5);
+  const coneMat = new THREE.MeshStandardMaterial({ color: 0x8c2f2c, roughness: 0.5 });
+  [[-13, 1.4], [-11, 0.9], [-12.6, -0.6]].forEach(([x, z]) => {
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.42, 1.2, 10), coneMat);
+    cone.position.set(x, 1.2, z);
+    world.add(cone);
+  });
+  const ring = new THREE.Mesh(new THREE.RingGeometry(6.5, 6.9, 56),
+    new THREE.MeshBasicMaterial({ color: 0xd9a441, transparent: true, opacity: 0.4, side: THREE.DoubleSide }));
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.set(-12, 0.66, 0);
+  world.add(ring);
+  const ring2 = new THREE.Mesh(new THREE.RingGeometry(9.6, 9.9, 64),
+    new THREE.MeshBasicMaterial({ color: 0xd9a441, transparent: true, opacity: 0.16, side: THREE.DoubleSide }));
+  ring2.rotation.x = -Math.PI / 2;
+  ring2.position.set(-12, 0.64, 0);
+  world.add(ring2);
+  const curve = new THREE.QuadraticBezierCurve3(
+    new THREE.Vector3(-6, 0.8, -10.5),
+    new THREE.Vector3(-17, 1.1, -7),
+    new THREE.Vector3(-21.5, 0.8, 1.5)
+  );
+  world.add(new THREE.Mesh(
+    new THREE.TubeGeometry(curve, 48, 0.09, 8, false),
+    new THREE.MeshBasicMaterial({ color: 0xe05a52 })
+  ));
+  const ro = new ResizeObserver(() => {
+    const w = box.clientWidth, h = box.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  });
+  ro.observe(box);
+  renderer.setAnimationLoop(() => {
+    world.rotation.y += 0.0016;
+    controls.update();
+    renderer.render(scene, camera);
+  });
+  window.__SCENE3D_OK = true;
+  window.__S3D = { renderer, scene, camera, controls };
+} catch (err) {
+  const box = document.getElementById('scene3d');
+  if (box) box.innerHTML = '<p class="scene3d-fallback">3D 场景未能加载(CDN 不可达或 WebGL 不可用),不影响正文阅读。</p>';
+}
+</script>
+</body>
+</html>
