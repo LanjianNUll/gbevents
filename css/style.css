@@ -812,7 +812,13 @@ body.playback-cue { cursor: pointer; }
 @media (min-width: 720px) {
   body { display: grid; place-items: center; min-height: 100vh; background: #0b0d11; }
   .frame, .topbar, .ctrlbar { max-width: 640px; }
-  .frame { min-height: 92vh; margin: 4vh auto; box-shadow: 0 0 90px rgba(0, 0, 0, 0.75); }
+  .frame {
+    width: 640px;               /* 显式宽度:grid 居中下防塌缩(deck 全 absolute 不占流) */
+    min-height: 92vh;
+    margin: 4vh auto;
+    position: relative;         /* 锚定 deck/slide,内容限制在卡片内 */
+    box-shadow: 0 0 90px rgba(0, 0, 0, 0.75);
+  }
   .topbar { top: 4vh; }
   .ctrlbar { bottom: 4vh; padding-bottom: 10px; }
   .deck { inset: 0; }
@@ -836,6 +842,7 @@ body.playback-cue { cursor: pointer; }
 }
 @media (min-width: 1024px) {
   .frame, .topbar, .ctrlbar { max-width: 760px; }
+  .frame { width: 760px; }
   .slide { padding-left: 64px; padding-right: 64px; }
   .slide h2 { font-size: 42px; }
   .slide .body { font-size: 18px; }
