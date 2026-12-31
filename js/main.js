@@ -18,7 +18,7 @@
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
   const TRANSITION_MS = 1150;
-  const CH_MS = 130;          /* 逐字间隔:打字机速度(普通朗读的 2 倍) */
+  const CH_MS = 65;           /* 逐字间隔:打字机速度(朗读的 4 倍) */
   const EXTRA_MS = 7000;      /* 每屏标题/组件额外展示时间 */
 
   /* ---------- 2. 章节圆点 ---------- */
