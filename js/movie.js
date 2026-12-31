@@ -130,8 +130,8 @@ window.MovieRecorder = (function () {
       /* 未读暗字整行铺底 */
       c.fillStyle = 'rgba(179,176,163,0.38)';
       c.fillText(ln, 66, y);
-      /* 朗读进度逐字点亮(速度 ×2) */
-      const readN = Math.max(0, Math.min((p - 0.12 - i * 0.11) / 0.17, 1)) * ln.length;
+      /* 朗读进度逐字点亮(速度 ×4) */
+      const readN = Math.max(0, Math.min((p - 0.12 - i * 0.11) / 0.085, 1)) * ln.length;
       const n = Math.floor(readN);
       if (n > 0) {
         c.fillStyle = INK;
